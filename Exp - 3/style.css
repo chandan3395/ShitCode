@@ -1,0 +1,14 @@
+/* Class selector */
+.div-style {
+    background-color: green;
+}
+
+/* ID selector */
+#highlight {
+    background-color: red;
+}
+
+/* Attribute selector */
+a[target="_blank"] {
+    color: blue;
+}

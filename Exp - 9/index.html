@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Manipulations</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        button {
+            padding: 8px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        p, ul {
+            background: #f4f4f4;
+            padding: 10px;
+        }
+
+        .animated-div {
+            width: 100px;
+            height: 100px;
+            background: #ffcc00;
+            text-align: center;
+            line-height: 100px;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    <h2>Append Content</h2>
+
+    <p id="paragraph">This is a paragraph.</p>
+
+    <ul id="list">
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+
+    <button id="appendButton">Append Content</button>
+
+    <h2>Animate and Change State</h2>
+
+    <div class="animated-div">Box</div>
+
+    <button id="animateButton">Animate Box</button>
+
+    <script>
+
+        $(document).ready(function() {
+
+            // a. Append content to paragraph and list
+            $('#appendButton').click(function() {
+
+                $('#paragraph').append(' Appended text.');
+
+                $('#list').append('<li>Appended item</li>');
+
+            });
+
+            // b. Animate the div
+            $('#animateButton').click(function() {
+
+                $('.animated-div').animate({
+                    width: '200px',
+                    height: '200px'
+                }, 1000, function() {
+
+                    // c. Change the color after animation
+                    $(this).css('background-color', '#ff5733');
+
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Operations</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        button {
+            padding: 8px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        div {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f4f4f4;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+</head>
+
+<body>
+
+    <h2>1. AJAX Without jQuery</h2>
+    <button onclick="loadText()">Load Text</button>
+    <div id="content1"></div>
+
+
+    <h2>2. AJAX With jQuery</h2>
+    <button id="load-btn">Load Text</button>
+    <div id="content2"></div>
+
+
+    <h2>3. jQuery getJSON()</h2>
+    <button id="load-json-btn">Load JSON</button>
+    <div id="user-info"></div>
+
+
+    <h2>4. jQuery parseJSON()</h2>
+    <button id="parse-json-btn">Parse JSON</button>
+    <div id="json-output"></div>
+
+
+    <script>
+
+        // a. AJAX without jQuery
+        function loadText() {
+
+            var xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function() {
+
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("content1").innerText =
+                        xhr.responseText;
+                }
+            };
+
+            xhr.open("GET", "sample.txt", true);
+            xhr.send();
+        }
+
+
+        // b. AJAX with jQuery
+        $(document).ready(function() {
+
+            $("#load-btn").click(function() {
+
+                $.ajax({
+                    url: "sample.txt",
+                    method: "GET",
+
+                    success: function(response) {
+                        $("#content2").text(response);
+                    },
+
+                    error: function() {
+                        $("#content2").text("Error loading file.");
+                    }
+                });
+
+            });
+
+
+            // c. getJSON()
+            $("#load-json-btn").click(function() {
+
+                $.getJSON("data.json", function(data) {
+
+                    $("#user-info").html(
+                        "<p>Name: " + data.name + "</p>" +
+                        "<p>Age: " + data.age + "</p>" +
+                        "<p>Country: " + data.country + "</p>"
+                    );
+
+                });
+
+            });
+
+
+            // d. parseJSON()
+            $("#parse-json-btn").click(function() {
+
+                var jsonString =
+                    '{"name":"Alice","age":30,"city":"New York"}';
+
+                var jsonObj = $.parseJSON(jsonString);
+
+                $("#json-output").html(
+                    "<p>Name: " + jsonObj.name + "</p>" +
+                    "<p>Age: " + jsonObj.age + "</p>" +
+                    "<p>City: " + jsonObj.city + "</p>"
+                );
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

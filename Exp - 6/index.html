@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- main class calculator -->
+    <div class="calculator">
+        <h1>Simple calculator</h1>
+
+        <!-- 2 inputs -->
+        <input type="text" id="num1" placeholder="Enter First Number: ">
+        <input type="text" id="num2" placeholder="Enter Second Number: ">
+
+        <!-- create buttons for each of these actions -->
+        <div class="buttons">
+            <button onclick="calculate('sum')">Sum</button>
+            <button onclick="calculate('product')">product</button>
+            <button onclick="calculate('difference')">difference</button>
+            <button onclick="calculate('quotient')">quotient</button>
+            <button onclick="calculate('remainder')">remainder</button>
+            <button onclick="calculate('power')">power</button>
+            <button onclick="calculate('square')">Square</button>
+            <button onclick="calculate('sqrt')">square root</button>
+        </div>
+
+        <!-- result at the end -->
+        <div class="result">
+            <h2>Result: <span id="result">0</span></h2>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

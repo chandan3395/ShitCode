@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Table</title>
+    <style>
+        table {
+            /* table occupies the full available width */
+            width: 100%;
+            /* combines adjacent borders into one single border */
+            border-collapse: collapse;
+            /* aligns text to center */
+            text-align: center;
+        }
+        /* th --> table heading */
+        /* td --> table data cell */
+        th, td{
+            border :1px solid black ;
+            /* adds 10 pixels of space inside each cell */
+            padding: 10px;
+        }  
+        th {
+            background-color: green;
+            color: white;
+        } 
+
+        /* tfoot --> Represents the footer section of a table */
+        /* tfoot td --> Selects all data cells inside the table footer */
+        tfoot td{
+            background-color: lightgrey;
+        }
+
+        /* .lab --> Selects HTML elements having class="lab" */
+        .lab {
+            background-color: lightcoral;
+        }
+
+        .elective {
+            background-color: lightgreen;
+        }
+
+        /* tr –-> Selects table rows */
+        /* nth-child(even) –-> Selects every even-numbered row */ 
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #e6f7ff;
+        }
+
+    </style>
+</head>
+<body>
+    <h1> Class Time Table </h1>
+
+    <!-- Creates an entire table -->
+    <table>
+        <thead>
+        <!-- tabel row (tr) -> creates one horizontal row in a table -->
+            <tr>
+                <!-- table header (th) -> creates a heading cell , normally 
+                displayed in bold -->
+                <th>Day</th>
+                <th>9:00 - 10:00</th>
+                <th>10:00 - 11:00</th>
+                <th>11:00 - 11:20</th>
+                <th>11:20 - 12:20</th>
+                <th>12:20 - 1:20</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Monday</td>
+                <td>Maths</td>
+                <td>Physics</td>
+                <td rowspan="2" class="lab">Physics Lab</td>
+                <td>Lunch</td> 
+                <td>Elective</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <!-- table data (td) -> creates an ordinary cell containing data -->
+                <td colspan="9"> This is the footer of the table</td>
+            </tr>
+        </tfoot>
+        <tbody>
+            <tr>
+                <td>Monday</td>
+                <td>Maths</td>
+                <td>Physics</td>
+                <td rowspan="2" class="lab">Physics Lab</td>
+                <td>Lunch</td> 
+                <td>Elective</td>
+            </tr>
+        </tbody>
+
+        <tbody>
+            <tr>
+                <td>Monday</td>
+                <td>Maths</td>
+                <td>Physics</td>
+                <td rowspan="2" class="lab">Physics Lab</td>
+                <td>Lunch</td> 
+                <td>Elective</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

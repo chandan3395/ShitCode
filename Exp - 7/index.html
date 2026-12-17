@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JSON and Crypto Operations</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+        }
+
+        textarea, input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        pre {
+            background: #eee;
+            padding: 10px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>JSON and Crypto Operations</h2>
+
+    <h3>1. Convert JSON to JavaScript Object</h3>
+    <textarea id="jsonInput" placeholder='Enter JSON text'></textarea>
+    <button onclick="convertJSON()">Convert</button>
+    <pre id="jsonResult"></pre>
+
+    <h3>2. Convert JSON to Date</h3>
+    <textarea id="dateInput" placeholder='{"date":"2024-08-19"}'></textarea>
+    <button onclick="convertDate()">Convert</button>
+    <pre id="dateResult"></pre>
+
+    <h3>3. JSON to CSV</h3>
+    <textarea id="jsonCSV" placeholder='[{"name":"John","age":20},{"name":"Sam","age":21}]'></textarea>
+    <button onclick="jsonToCSV()">Convert to CSV</button>
+    <pre id="csvResult"></pre>
+
+    <h3>CSV to JSON</h3>
+    <textarea id="csvInput" placeholder="name,age&#10;John,20&#10;Sam,21"></textarea>
+    <button onclick="csvToJSON()">Convert to JSON</button>
+    <pre id="jsonFromCSV"></pre>
+
+    <h3>4. Create Hash from String</h3>
+    <input type="text" id="hashInput" placeholder="Enter a string">
+    <button onclick="createHash()">Create Hash</button>
+    <pre id="hashResult"></pre>
+
+</div>
+
+<script>
+
+function convertJSON() {
+    try {
+        let obj = JSON.parse(document.getElementById("jsonInput").value);
+        document.getElementById("jsonResult").innerText =
+            JSON.stringify(obj, null, 2);
+    } catch {
+        document.getElementById("jsonResult").innerText = "Invalid JSON";
+    }
+}
+
+function convertDate() {
+    try {
+        let obj = JSON.parse(document.getElementById("dateInput").value);
+
+        // new Date() converts a date value into a Date object.
+        let date = new Date(obj.date);
+
+        document.getElementById("dateResult").innerText =
+            isNaN(date.getTime()) ? "Invalid Date" : date.toDateString(); // toDateString() displays the date in readable form.
+    } catch {
+        document.getElementById("dateResult").innerText = "Invalid JSON";
+    }
+}
+
+function jsonToCSV() {
+    try {
+        let arr = JSON.parse(document.getElementById("jsonCSV").value);
+
+        if (!Array.isArray(arr) || arr.length === 0 ||
+            typeof arr[0] !== "object" || arr[0] === null) {
+            throw new Error();
+        }
+
+        let headers = Object.keys(arr[0]);
+
+        let csv = [
+            headers.join(","),
+            ...arr.map(row => headers.map(h =>
+                JSON.stringify(String(row[h] ?? ""))
+            ).join(","))
+        ].join("\n");
+
+        document.getElementById("csvResult").innerText = csv;
+    } catch {
+        document.getElementById("csvResult").innerText = "Invalid JSON";
+    }
+}
+
+function csvToJSON() {
+    try {
+        let lines = document.getElementById("csvInput").value.trim().split("\n");
+        let headers = lines[0].split(",").map(h => h.trim());
+
+        let result = lines.slice(1).map(line => {
+            let values = line.split(",");
+
+            let obj = {};
+            headers.forEach((h, i) => {
+                obj[h] = values[i] ? values[i].replace(/^"|"$/g, "").trim() : "";
+            });
+
+            return obj;
+        });
+
+        document.getElementById("jsonFromCSV").innerText =
+            JSON.stringify(result, null, 2);
+    } catch {
+        document.getElementById("jsonFromCSV").innerText = "Invalid CSV";
+    }
+}
+
+async function createHash() {
+    let str = document.getElementById("hashInput").value;
+
+    try {
+        let response = await fetch("/hash", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({text: str})
+        });
+
+        let data = await response.json();
+        document.getElementById("hashResult").innerText =
+            data.hash || data.error;
+    } catch {
+        document.getElementById("hashResult").innerText =
+            "Unable to connect to server";
+    }
+}
+
+</script>
+
+</body>
+</html>
